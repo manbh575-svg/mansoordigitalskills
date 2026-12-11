@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDS - Mansoor Digital Skills - Ghotki</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f8fafc}
+.topbar{background:white;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #ddd;position:sticky;top:0;z-index:20}
+.logo{display:flex;align-items:center;gap:10px}.logo img{width:50px;height:50px;border-radius:50%;object-fit:cover}.logo b{color:#1e4fa3}
+.nav{display:flex;gap:16px;align-items:center}.nav a{cursor:pointer;color:#333;text-decoration:none;font-size:14px}
+.enroll{background:#2563eb;color:white!important;padding:9px 18px;border-radius:20px;font-weight:bold}
+.hero{height:320px;background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200') center/cover;position:relative;color:white;display:flex;align-items:center;justify-content:center;text-align:center}
+.hero::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.55)}
+.hero>div{position:relative;z-index:2}
+.hero h1{font-size:32px}.hero p{margin:10px 0}
+.hero button{background:white;color:#2563eb;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;cursor:pointer}
+.scholarBanner{height:220px;background:url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200') center/cover;position:relative;color:white;display:flex;align-items:center;justify-content:center;text-align:center}
+.scholarBanner::after{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(245,158,11,0.85)}
+.scholarBanner>div{position:relative;z-index:2}
+.scholarBanner button{background:white;color:#ef4444;border:none;padding:12px 25px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:10px}
+.box{max-width:900px;margin:0 auto;padding:0 15px}
+.card{background:white;border-radius:15px;padding:22px;margin:15px 0;box-shadow:0 2px 10px #eee}
+.coursesGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin:15px 0}
+@media(max-width:650px){.coursesGrid{grid-template-columns:1fr 1fr}}
+.courseCard{background:white;border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #eee;text-align:center}
+.courseCard img{width:100%;height:130px;object-fit:cover}
+.courseCard h3{font-size:16px;margin:10px}.courseCard p{font-size:13px;color:#666;padding:0 10px}
+.courseCard .price{color:#16a34a;font-weight:bold;margin:8px}
+.courseCard button{padding:10px;border:none;background:#2563eb;color:white;cursor:pointer;width:90%;margin:0 0 12px;border-radius:10px}
+.courseCard button.free{background:#16a34a}
+h2{margin:15px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+label{font-size:15px;display:block;margin:10px 0 6px}
+input,select{width:100%;padding:13px;border:2px solid #ddd;border-radius:10px}
+button{padding:14px;border:none;border-radius:10px;background:#2563eb;color:white;font-size:15px;cursor:pointer;width:100%}
+button.green{background:#16a34a}button.grey{background:#94a3b8}button.dark{background:#111827}button.orange{background:#ea580c}button.purple{background:#7c3aed}
+.step{display:none}.step.active{display:block}
+.progress{height:10px;background:#e2e8f0;border-radius:20px;overflow:hidden;margin:15px 0}
+.progress div{height:100%;background:linear-gradient(90deg,#2563eb,#16a34a)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{display:none}.sec.active{display:block}
+.accountBox input,.accountBox select{display:block!important;width:100%!important;margin:8px 0!important;box-sizing:border-box!important}
+.accountBox .twoBtn{display:flex!important;gap:10px!important}
+.accountBox .twoBtn button{width:50%!important}
+.vWrap{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.vCard{width:320px;height:520px;background:white;border:6px solid #2563eb;border-radius:15px;overflow:hidden;position:relative;text-align:center;box-shadow:0 5px 20px rgba(0,0,0,0.2)}
+.vTop{height:110px;background:linear-gradient(180deg,#2563eb 60%,#84cc16 40%);padding-top:12px;position:relative}
+.vTop::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:25px;background:white;border-radius:50% 50% 0 0}
+.vLogo{font-size:36px;font-weight:900;color:#2563eb}.vLogo span{color:#84cc16}
+.vSub{font-size:11px;font-weight:bold;color:#2563eb;border:1px solid #ddd;display:inline-block;padding:5px 10px;background:white}
+.vPhoto{width:140px;height:160px;object-fit:cover;margin:12px auto 8px;display:block}
+.vName{font-size:20px;font-weight:900;text-transform:uppercase;margin:8px 5px}.vCourse{font-size:15px}.vId{font-size:18px;font-weight:bold;margin:10px 0}
+.vBottom{position:absolute;bottom:0;left:0;width:100%;height:22px;background:linear-gradient(90deg,#2563eb 60%,#84cc16 40%)}.vBottom2{position:absolute;bottom:22px;left:0;width:100%;height:8px;background:#84cc16}
+.vBackDetails{text-align:left;padding:15px;font-size:14px;line-height:26px}.vBackDetails b{color:#1e4fa3}
+.footer{background:#0f172a;color:white;padding:30px 20px;margin-top:30px}.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;max-width:900px;margin:0 auto}
+@media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+.footer a{color:#cbd5e1;text-decoration:none;display:block;margin:8px 0;cursor:pointer;font-size:14px}
+.chat{position:fixed;bottom:20px;right:20px;background:#2563eb;color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer}
+@media print{body *{visibility:hidden}.printArea,.printArea *{visibility:visible}.printArea{position:absolute;left:0;top:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="logo"><img src="logo.png" onerror="this.src='https://via.placeholder.com/50?text=MDS'"><div><b>MDS</b><br><small>MANSOOR DIGITAL SKILLS</small></div></div>
+<div class="nav"><a onclick="go('home')">Home</a><a onclick="go('coursesPage')">Courses</a><a onclick="go('scholarshipPage')">Scholarship</a><a onclick="go('verify')">Download ID Card</a><a class="enroll" onclick="go('admission')">Enroll Now ↗</a></div>
+</div>
+
+<div class="hero"><div><h1>MANSOOR DIGITAL SKILLS</h1><p>Learn Computer, Excel, Freelancing, Kids Tuition - Online + Offline<br>Ghotki | Sukkur | Khairpur</p><button onclick="go('admission')">Enroll Now - Admission Form Kholo ↗</button></div></div>
+
+<div class="scholarBanner"><div><h2>🎓 SCHOLARSHIP 2026 - 100% FREE</h2><p>Orphan / Poor / Good Marks Student Ke Liye - 20 Seats Only</p><button onclick="openScholarshipForm()">🎓 Scholarship Form Kholo - Apply Karo ✅</button></div></div>
+
+<div class="box">
+
+<!-- HOME -->
+<div id="home" class="sec active">
+<h2>🔥 Popular Courses</h2>
+<div class="coursesGrid">
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600"><h3>Office Automation</h3><p>MS Word + Excel + PowerPoint - 3 Months</p><div class="price">5000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=600"><h3>Computer Basic</h3><p>Windows, Internet, Email - 1 Month</p><div class="price">FREE</div><button class="free" onclick="go('admission')">Apply FREE ✅</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600"><h3>Data Entry</h3><p>Fast Typing + Excel Entry - 2 Months</p><div class="price">3000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600"><h3>Kids Tuition</h3><p>Class 1 to 10 - All Subjects</p><div class="price">2000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600"><h3>Canva + Freelancing</h3><p>Design + Fiverr + Upwork - 2 Months</p><div class="price">5000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600"><h3>Typing Master</h3><p>English + Urdu Typing - 1 Month</p><div class="price">FREE</div><button class="free" onclick="go('admission')">Apply FREE ✅</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1547658719-da2b51169166?w=600"><h3>Web Development</h3><p>HTML, CSS, JavaScript - 4 Months</p><div class="price">6000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"><h3>MS Excel Advance</h3><p>Hisab, Bill, Salary Sheet - 1 Month</p><div class="price">FREE</div><button class="free" onclick="go('admission')">Apply FREE ✅</button></div>
+<div class="courseCard"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600"><h3>Digital Marketing</h3><p>Facebook, WhatsApp Business - 2 Months</p><div class="price">4000 / Month</div><button onclick="go('admission')">Enroll Now ↗</button></div>
+</div>
+<div class="card" style="background:linear-gradient(135deg,#fef3c7,#fde68a)"><h2>🎓 Scholarship Program 2026</h2><p>✅ Orphan / Poor / Good Marks - 100% FREE<br>✅ Free Notes + Free Certificate + Free Job Guidance<br><b>Guidelines:</b> 1. One Per Student. 2. 90% Attendance. 3. CNIC Required.</p><button class="orange" onclick="openScholarshipForm()">🎓 Scholarship Form On Karo ✅</button></div>
+<div class="card"><h2>👧🧒 Our Kids Students</h2><p><b>1. Hassan Ali Ayoub Chachar</b> - Class 3 - CNIC: 4510312345678 - ID: MDS-KID-001<br><b>2. Hussain Ayoub Chachar</b> - Class 2 - CNIC: 4510387654321 - ID: MDS-KID-002</p><button class="green" onclick="go('verify')">In Ka Card Dekho - CNIC Se ✅</button></div>
+
+<!-- STUDENT ACCOUNT - WAHIN PAR LOGIN OPTION -->
+<div class="card accountBox" style="border:3px solid #16a34a">
+<h2 style="text-align:center">👤 Student Account</h2>
+<p style="text-align:center;color:#666;font-size:14px">Agar Account Hai To Login Karo, Nahi Hai To Pehli Baar Banao</p>
+<div class="twoBtn" style="display:flex;gap:10px;margin:15px 0">
+<button style="background:#16a34a" onclick="showSignup()">🆕 Pehli Baar - Account Banao</button>
+<button onclick="showLogin()">🔐 Login Karo</button>
+</div>
+<div id="signupBox">
+<h3>🆕 Pehli Baar - Account Banao</h3>
+<label>Student Ka Naam *</label><input id="suName" placeholder="Poora Naam">
+<label>CNIC / B-Form *</label><input id="suCnic" placeholder="4510312345678" inputmode="numeric">
+<label>Mobile *</label><input id="suMobile" placeholder="03xx-xxxxxxx">
+<label>Password Banao *</label><input type="password" id="suPass" placeholder="Apna Password Banao">
+<label>Password Dobara Likho *</label><input type="password" id="suPass2" placeholder="Dobara Wahi Password">
+<button class="green" onclick="createAccount()">✅ Account Banao</button>
+<div id="signupOut"></div>
+</div>
+<div id="loginBox" style="display:none">
+<h3>🔐 Login Karo</h3>
+<label>CNIC *</label><input id="liCnic" placeholder="4510312345678" inputmode="numeric">
+<label>Password *</label><input type="password" id="liPass" placeholder="Apna Password">
+<button onclick="loginAccount()">Login - Mera Card Dekho ✅</button>
+<p style="font-size:13px;text-align:center;margin-top:10px">Password Bhool Gaye? WhatsApp Karo: 03283177252</p>
+<div id="loginOut2"></div>
+</div>
+</div>
+</div>
+
+<div id="coursesPage" class="sec"><div class="card"><h2>📚 All Courses</h2><p>Upar wale 9 Courses - Kisi par bhi Enroll Now dabao, Form khul jaye ga.</p><button onclick="go('home')">Home Par Courses Dekho →</button></div></div>
+<div id="scholarshipPage" class="sec"><div class="card"><h2>🎓 Scholarship - 100% FREE</h2><p>Orphan / Poor / Good Marks - Last Date: 31 Dec 2026</p><button class="orange" onclick="openScholarshipForm()">🎓 Scholarship Form Kholo ✅</button></div></div>
+
+<!-- FORM - SIRF ENROLL NOW / SCHOLARSHIP PAR KHULE GA -->
+<div id="admission" class="sec">
+<div class="card">
+<div style="text-align:center;color:#2563eb;font-weight:bold" id="stepText">Step 1 of 7 - Student Ka Naam</div>
+<div class="progress"><div id="progBar" style="width:14%"></div></div>
+<div class="step active" id="s1"><h2>👤 Step 1 - Student Ka Naam</h2><label>Student Ka Naam *</label><input id="fName" placeholder="Poora Naam Likho"><div class="two"><div></div><button onclick="nextStep(1,2,'fName')">Next →</button></div></div>
+<div class="step" id="s2"><h2>👨 Step 2 - Father Ka Naam</h2><label>Father Ka Naam *</label><input id="fFather" placeholder="Father Ka Naam"><div class="two"><button class="grey" onclick="prevStep(2,1)">← Back</button><button onclick="nextStep(2,3,'fFather')">Next →</button></div></div>
+<div class="step" id="s3"><h2>Step 3 - Cast</h2><label>Cast *</label><select id="fCast"><option>Chachar</option><option>Mahar</option><option>Soomro</option><option>Syed</option><option>Memon</option><option>Sheikh</option><option>Khoso</option><option>Malik</option><option>Other</option></select><input id="fCastOther" placeholder="Agar Other Hai To Likho"><div class="two"><button class="grey" onclick="prevStep(3,2)">← Back</button><button onclick="nextStep(3,4,null)">Next →</button></div></div>
+<div class="step" id="s4"><h2>🏙️ Step 4 - City</h2><label>Sheher / City *</label><select id="fCity"><option>Ghotki</option><option>Sukkur</option><option>Khairpur</option><option>Mirpur Mathelo</option><option>Ubauro</option><option>Daharki</option></select><label>Gao / Mohalla</label><input id="fAddress" placeholder="Gao / Mohalla / Sheher"><label>Gender</label><select id="fGender"><option>Male</option><option>Female</option></select><label>Campus</label><select id="fCampus"><option>Ghotki - Main Campus</option><option>Sukkur - Branch</option><option>Online Campus</option></select><div class="two"><button class="grey" onclick="prevStep(4,3)">← Back</button><button onclick="nextStep(4,5,null)">Next →</button></div></div>
+<div class="step" id="s5"><h2>🪪 Step 5 - CNIC / Mobile</h2><label>CNIC / B-Form *</label><input id="fCnic" placeholder="4510312345678" inputmode="numeric"><label>Mobile *</label><input id="fMobile" placeholder="03xx-xxxxxxx"><label>Father Mobile</label><input id="fFatherPhone" placeholder="Father Mobile"><label>Email</label><input id="fEmail" placeholder="Email"><div class="two"><button class="grey" onclick="prevStep(5,4)">← Back</button><button onclick="nextStep(5,6,'fCnic')">Next →</button></div></div>
+<div class="step" id="s6"><h2>📚 Step 6 - Course</h2><label>Course Chuno *</label><select id="fCourse" onchange="showKid()"><option>Office Automation - MS Word + Excel</option><option>Computer Basic</option><option>Data Entry</option><option>Typing Master</option><option>Canva + Freelancing</option><option>Web Development</option><option>Digital Marketing</option><option>MS Excel Advance</option><option value="Kids Tuition">👧🧒 Kids Tuition - Class 1 to 10</option><option value="Scholarship">🎓 Scholarship - 100% FREE</option></select><div id="kidBox" style="display:none;background:#fdf2f8;padding:12px;border-radius:10px;margin-top:10px"><label>Class</label><select id="fKidClass"><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option></select></div><label>Education</label><select id="fQual"><option>Matric</option><option>Primary</option><option>Middle</option><option>Inter</option><option>Graduation</option></select><label>Class Preference</label><select id="fPref"><option>Onsite - Ghotki Campus</option><option>Online - Zoom / WhatsApp</option></select><div class="two"><button class="grey" onclick="prevStep(6,5)">← Back</button><button onclick="nextStep(6,7,null)">Next →</button></div></div>
+<div class="step" id="s7"><h2>📸 Step 7 - Photo + Submit</h2><label>Student Ki Photo *</label><input type="file" id="fPhoto" accept="image/*" onchange="previewPhoto(event)"><img id="photoPreview" style="width:110px;height:130px;object-fit:cover;display:none;border:3px solid #16a34a;margin:10px auto"><label>Portal Password *</label><input id="fPass" placeholder="Jaise: 1234"><label><input type="checkbox" id="robot" style="width:20px"> I'm not a robot</label><label><input type="checkbox" class="term" style="width:20px"> I agree to MDS Terms - 90% Attendance, Good Conduct</label><div class="two"><button class="grey" onclick="prevStep(7,6)">← Back</button><button class="green" onclick="submitAndCard()">Admission Bhejo ✅</button></div><div id="formOut"></div></div>
+</div>
+<div class="card"><h2>🎓 Admit Card - 2 Side Wala</h2><p>Front + Back - Dono Side Ek Sath.</p><button onclick="makeAdmitCard()">Admit Card Banao - 2 Side</button><div id="cardArea"></div></div>
+</div>
+
+<div id="verify" class="sec"><div class="card" style="text-align:center"><h2>Download Your ID Card - 2 Side</h2><p>CNIC Daalo, Tabhi Card Download Hoga.</p><p style="color:#ea580c;font-size:13px">⚠ Don't use dashes (-) in CNIC number.</p><label style="text-align:left;display:block">CNIC Number*</label><input id="checkCnic" placeholder="4510312345678"><button onclick="verifyByCnic()">🔍 Search - 2 Side Card Dekho</button><p style="font-size:13px;margin-top:10px">Try: Hassan 4510312345678 | Hussain 4510387654321</p><div id="verifyOut"></div></div></div>
+<div id="result" class="sec"><div class="card" style="text-align:center"><h2>📊 Result</h2><input id="resCnic" placeholder="CNIC Baghair Dash"><button class="green" onclick="checkResult()">Check Result</button><div id="resOut"></div></div></div>
+<div id="pdf" class="sec"><div class="card printArea"><h2 style="text-align:center">📄 MDS - ADMISSION FORM - PDF</h2><p style="text-align:center">MANSOOR DIGITAL SKILLS<br>Ghotki | 03283177252</p><hr><div id="pdfContent"><p>Form Bharne Ke Baad Yahan PDF Ban Jaye Ga.</p></div></div><button class="purple" onclick="downloadPDF()">📄 Form PDF Download Karo</button></div>
+
+<div class="card" style="border:2px solid #111827"><h3>🔐 Admin Login</h3><label>Admin Password</label><input type="password" id="adminPass" placeholder="Admin Password"><button class="dark" onclick="checkAdmin()">Admin Panel Kholo</button><div id="adminPanel" style="display:none"></div><p style="font-size:13px;margin-top:10px">Admin Password: 120BNM - Sirf Mansoor Ke Paas</p></div>
+</div>
+
+<div class="footer"><div class="footer-grid"><div><h3>MDS</h3><p style="color:#cbd5e1;font-size:14px">Empowering youth with digital education.</p><p style="font-size:13px">Ghotki, Sindh<br>03283177252<br>Manny575@gmail.com</p></div><div><h3>Quick Links</h3><a onclick="go('home')">Home</a><a onclick="go('admission')">Enroll Now</a><a onclick="go('verify')">Download ID Card</a><a onclick="go('result')">Check Results</a><a onclick="go('pdf')">PDF Form</a></div><div><h3>Our Courses</h3><a>Office Automation</a><a>Computer Basic</a><a>Kids Tuition</a><a>Data Entry</a><a>Web Development</a><a>Digital Marketing</a></div></div><p style="text-align:center;margin-top:20px;font-size:12px;color:#94a3b8">© 2026 Mansoor Digital Skills - All Rights Reserved</p></div>
+<div class="chat" onclick="window.open('https://wa.me/923283177252')">💬</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem('mds_students') || '[]');
+let hassan = {name:"HASSAN ALI AYOUB",father:"AYOUB CHACHAR",cast:"Chachar",course:"Kids Tuition - Class 3",city:"Ghotki",id:"MDS-KID-001",pass:"hassan123",cnic:"4510312345678",mobile:"03283177252",photo:"",result:"Pass - 85%",address:"Ghotki",campus:"Ghotki - Main Campus"};
+let hussain = {name:"HUSSAIN AYOUB",father:"AYOUB CHACHAR",cast:"Chachar",course:"Kids Tuition - Class 2",city:"Ghotki",id:"MDS-KID-002",pass:"hussain123",cnic:"4510387654321",mobile:"03283177252",photo:"",result:"Pass - 90%",address:"Ghotki",campus:"Ghotki - Main Campus"};
+if(!students.find(x=>String(x.cnic).replace(/-/g,"")==="4510312345678")) students.push(hassan);
+if(!students.find(x=>String(x.cnic).replace(/-/g,"")==="4510387654321")) students.push(hussain);
+localStorage.setItem('mds_students',JSON.stringify(students));
+let lastPhoto=""; let lastStudent=null;
+let titles=["","Step 1 of 7 - Student Ka Naam","Step 2 of 7 - Father Ka Naam","Step 3 of 7 - Cast","Step 4 of 7 - City","Step 5 of 7 - CNIC / Mobile","Step 6 of 7 - Course","Step 7 of 7 - Photo + Submit"];
+function go(id){document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));let el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo(0,0);}
+function openScholarshipForm(){go('admission');setTimeout(()=>{let c=document.getElementById('fCourse');if(c)c.value="Scholarship";document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));document.getElementById('s1').classList.add('active');document.getElementById('stepText').innerText="Scholarship Form - Step 1 - Student Ka Naam";document.getElementById('progBar').style.width="14%";alert("✅ Scholarship Form Khul Gaya! Ab Form Bharo.");},200);}
+function showSignup(){document.getElementById('signupBox').style.display='block';document.getElementById('loginBox').style.display='none';}
+function showLogin(){document.getElementById('signupBox').style.display='none';document.getElementById('loginBox').style.display='block';}
+function createAccount(){let n=document.getElementById('suName').value.trim();let c=document.getElementById('suCnic').value.trim().replace(/-/g,"");let m=document.getElementById('suMobile').value.trim();let p=document.getElementById('suPass').value.trim();let p2=document.getElementById('suPass2').value.trim();if(!n||!c||!p){alert('Naam, CNIC Aur Password Likho');return;}if(p!==p2){alert('Dono Password Same Nahi Hain!');return;}let old=students.find(x=>String(x.cnic).replace(/-/g,"")===c);if(old){alert('Is CNIC Par Pehle Se Account Hai! Login Karo.');showLogin();return;}let id="MDS-"+Math.floor(100000+Math.random()*900000);let s={name:n,cnic:c,mobile:m,pass:p,id:id,course:"New Student",father:"-",city:"Ghotki",cast:"-",result:"Pending"};students.push(s);localStorage.setItem('mds_students',JSON.stringify(students));document.getElementById('signupOut').innerHTML=`<div style="background:#dcfce7;padding:15px;border-radius:10px;text-align:center"><b>✅ Account Ban Gaya!</b><br>ID: <b>${id}</b><br>CNIC: <b>${c}</b><br>Password: <b>${p}</b><br><button class="green" style="margin-top:10px" onclick="showLogin()">Ab Login Karo →</button></div>`;}
+function loginAccount(){let c=document.getElementById('liCnic').value.trim().replace(/-/g,"");let p=document.getElementById('liPass').value.trim();let s=students.find(x=>String(x.cnic).replace(/-/g,"")===c && x.pass===p);if(!s){document.getElementById('loginOut2').innerHTML="<p style='color:red'>❌ Wrong CNIC Ya Password!</p>";return;}lastStudent=s;document.getElementById('loginOut2').innerHTML=`<p style='color:green'>✅ Welcome <b>${s.name}</b>!</p>`+cardHTML(s);}
+function nextStep(cur,nxt,reqId){if(reqId){let v=document.getElementById(reqId).value.trim();if(!v){alert('Pehle Ye Likho');return;}}document.getElementById('s'+cur).classList.remove('active');document.getElementById('s'+nxt).classList.add('active');document.getElementById('stepText').innerText=titles[nxt];document.getElementById('progBar').style.width=(nxt*14)+'%';}
+function prevStep(cur,prv){document.getElementById('s'+cur).classList.remove('active');document.getElementById('s'+prv).classList.add('active');document.getElementById('stepText').innerText=titles[prv];document.getElementById('progBar').style.width=(prv*14)+'%';}
+function showKid(){let c=document.getElementById('fCourse').value;document.getElementById('kidBox').style.display=(c==="Kids Tuition")?"block":"none";}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{lastPhoto=ev.target.result;let img=document.getElementById('photoPreview');img.src=lastPhoto;img.style.display='block';};r.readAsDataURL(f);}
+function cardHTML(s){return `<div class="printArea"><div class="vWrap"><div class="vCard"><div class="vTop"><div class="vLogo">MD<span>S</span></div><div class="vSub">MANSOOR DIGITAL SKILLS</div></div><img class="vPhoto" src="${s.photo || 'https://via.placeholder.com/140x160?text=Photo'}"><div class="vName">${s.name} ${s.cast||''}</div><div class="vCourse">${s.course}</div><div class="vId">${s.id}</div><div style="font-size:12px">City: ${s.city}</div><div class="vBottom2"></div><div class="vBottom"></div></div><div class="vCard"><div style="height:70px;background:#2563eb;color:white;padding-top:15px"><b>STUDENT DETAILS</b><br><small>MANSOOR DIGITAL SKILLS</small></div><div class="vBackDetails"><b>Father:</b> ${s.father}<br><b>Cast:</b> ${s.cast||'-'}<br><b>City:</b> ${s.city}<br><b>CNIC:</b> ${s.cnic}<br><b>Mobile:</b> ${s.mobile}<br><b>Course:</b> ${s.course}<br><b>Address:</b> ${s.address||'-'}<br><b>Campus:</b> ${s.campus||'Ghotki'}<br><b>ID:</b> ${s.id}</div><div style="font-family:monospace;font-size:22px">|||| ${s.id} ||||</div><div style="display:flex;justify-content:space-between;padding:0 20px;font-size:12px;margin-top:10px"><span>Student Sign<br>____</span><span>Admin Sign<br>____</span></div><div class="vBottom2"></div><div class="vBottom"></div></div></div><button onclick="window.print()" style="max-width:500px;margin:0 auto;display:block">🖨️ Dono Side Print / PDF Karo</button></div>`;}
+function pdfHTML(s){return `<h3>Student Details</h3><p><b>1. Name:</b> ${s.name}<br><b>2. Father:</b> ${s.father}<br><b>3. Cast:</b> ${s.cast}<br><b>4. City:</b> ${s.city}<br><b>5. CNIC:</b> ${s.cnic} | <b>Mobile:</b> ${s.mobile}<br><b>6. Course:</b> ${s.course}<br><b>ID:</b> ${s.id} | <b>Password:</b> ${s.pass}</p>`;}
+function submitAndCard(){let n=document.getElementById('fName').value;let f=document.getElementById('fFather').value;let c=document.getElementById('fCnic').value.replace(/-/g,"");let m=document.getElementById('fMobile').value;let city=document.getElementById('fCity').value;let course=document.getElementById('fCourse').value;let pass=document.getElementById('fPass').value;let cast=document.getElementById('fCastOther').value || document.getElementById('fCast').value;let addr=document.getElementById('fAddress').value;let kidClass=document.getElementById('fKidClass')?document.getElementById('fKidClass').value:"";if(!n||!f||!c||!pass){alert('Sab Step Bharo');return;}if(!document.getElementById('robot').checked){alert('I am not a robot Tick Karo');return;}let id="MDS-"+Math.floor(100000+Math.random()*900000);let s={name:n,father:f,cast:cast,cnic:c,mobile:m,city:city,course:course+(course==="Kids Tuition"?" - "+kidClass:""),pass:pass,photo:lastPhoto,id:id,result:"Pending",campus:"Ghotki - Main Campus",address:addr};students.push(s);lastStudent=s;localStorage.setItem('mds_students',JSON.stringify(students));document.getElementById('formOut').innerHTML=`<b style='color:green'>✅ Admission Ho Gaya!</b><br>ID: <b>${id}</b> | CNIC: <b>${c}</b><br>Ab CNIC Se Card Download Karo.`;document.getElementById('cardArea').innerHTML=cardHTML(s);document.getElementById('pdfContent').innerHTML=pdfHTML(s);}
+function makeAdmitCard(){if(!lastStudent){alert('Pehle Admission Bhejo');return;}document.getElementById('cardArea').innerHTML=cardHTML(lastStudent);}
+function verifyByCnic(){let c=document.getElementById('checkCnic').value.trim().replace(/-/g,"").replace(/ /g,"");let s=students.find(x=>String(x.cnic).replace(/-/g,"").replace(/ /g,"")===c);if(!s){document.getElementById('verifyOut').innerHTML="<p style='color:red'>❌ Ye CNIC Nahi Mila! CNIC: "+c+"</p>";return;}lastStudent=s;document.getElementById('verifyOut').innerHTML="<p style='color:green'>✅ Student Mil Gaya! - "+s.name+"</p>"+cardHTML(s);document.getElementById('pdfContent').innerHTML=pdfHTML(s);}
+function checkResult(){let c=document.getElementById('resCnic').value.trim().replace(/-/g,"");let s=students.find(x=>String(x.cnic).replace(/-/g,"")===c);document.getElementById('resOut').innerHTML=s?`<p><b>${s.name}</b><br>Result: <b>${s.result||'Pending'}</b></p>`:"<p style='color:red'>❌ CNIC Nahi Mila</p>";}
+function studentLogin(){let id=document.getElementById('loginId').value.trim();let pass=document.getElementById('loginPass').value.trim();let s=students.find(x=>x.id===id && x.pass===pass);if(!s){alert('Wrong ID Ya Password');return;}lastStudent=s;alert('Welcome '+s.name);}
+function checkAdmin(){let p=document.getElementById('adminPass').value;if(p!=="120BNM"){alert('Wrong Password');return;}let html=`<h3>Admin Panel - Total: ${students.length}</h3>`;students.forEach((s,i)=>{html+=`<div style="background:#f1f5f9;padding:10px;border-radius:10px;margin:6px 0"><b>${i+1}. ${s.name} ${s.cast||''} - ${s.id}</b><br>CNIC: ${s.cnic} | ${s.course} | ${s.city}<br>Password: ${s.pass}</div>`});document.getElementById('adminPanel').style.display='block';document.getElementById('adminPanel').innerHTML=html;}
+function downloadPDF(){if(!lastStudent){alert('Pehle CNIC Se Search Karo');go('verify');return;}go('pdf');setTimeout(()=>window.print(),500);}
+</script>
+</body>
+</html>
