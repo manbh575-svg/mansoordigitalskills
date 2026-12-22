@@ -178,5 +178,18 @@ function studentLogin(){let id=document.getElementById('loginId').value.trim();l
 function checkAdmin(){let p=document.getElementById('adminPass').value;if(p!=="120BNM"){alert('Wrong Password');return;}let html=`<h3>Admin Panel - Total: ${students.length}</h3>`;students.forEach((s,i)=>{html+=`<div style="background:#f1f5f9;padding:10px;border-radius:10px;margin:6px 0"><b>${i+1}. ${s.name} ${s.cast||''} - ${s.id}</b><br>CNIC: ${s.cnic} | ${s.course} | ${s.city}<br>Password: ${s.pass}</div>`});document.getElementById('adminPanel').style.display='block';document.getElementById('adminPanel').innerHTML=html;}
 function downloadPDF(){if(!lastStudent){alert('Pehle CNIC Se Search Karo');go('verify');return;}go('pdf');setTimeout(()=>window.print(),500);}
 </script>
+  <script>
+const _oldSubmit = submitAndCard;
+submitAndCard = function(){
+  _oldSubmit();
+  setTimeout(()=>{
+    if(!lastStudent) return;
+    fetch("https://script.google.com/macros/s/AKfycbxJTkthjKL7Ao5yc5wxw5YaFE2euRen65sghZfRQJ5rAmsrB-VnrucdGjdqQDJcwyD1Kg/exec", {
+      method: "POST",
+      body: new URLSearchParams(lastStudent)
+    }).then(()=>alert("ہو گیا! ڈیٹا شیٹ میں چلا گیا"));
+  }, 500);
+};
+</script>
 </body>
 </html>
